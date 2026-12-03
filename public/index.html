@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>檔案上傳｜謙進</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>檔案上傳</h1>
+    <p class="lead">請填寫名稱並選擇檔案，按「開始上傳」即可。</p>
+
+    <form id="upload-form" novalidate>
+      <label for="customer">客戶名稱 <span class="req">*</span></label>
+      <input id="customer" name="customer" type="text" maxlength="50" autocomplete="organization" placeholder="例如：王小明 / ○○公司" required>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-describedby="types-hint">
+        <input id="file-input" type="file" multiple hidden>
+        <p><strong>點這裡選擇檔案</strong>，或把檔案拖曳到這裡</p>
+        <p class="hint" id="types-hint">可一次選多個檔案。<button type="button" id="show-types" class="link">查看支援的檔案類型</button></p>
+      </div>
+      <p id="types-list" class="types" hidden></p>
+
+      <div id="message" class="message" role="alert" hidden></div>
+
+      <ul id="file-list" class="file-list" aria-live="polite"></ul>
+
+      <div class="actions">
+        <button type="button" id="clear-btn" class="secondary" hidden>清除列表</button>
+        <button type="submit" id="submit-btn" disabled>開始上傳</button>
+      </div>
+    </form>
+
+    <div id="done" class="done" hidden>
+      <h2>上傳完成，謝謝！</h2>
+      <p>我們已收到您的檔案。</p>
+      <button type="button" id="again-btn">再上傳一批</button>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
